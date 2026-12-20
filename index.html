@@ -6,7 +6,7 @@
   <title>Haq Hijab SG — Instant Shawl</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4ede2;
@@ -80,16 +80,18 @@
       right: 0;
       top: 18px;
       background: transparent;
-      border: 1px solid var(--black);
+      border: none;
       color: var(--black);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
       border-radius: 0;
       cursor: pointer;
+    }
+
+    .bag-toggle-btn:hover {
+      opacity: 0.7;
     }
 
     .bag-toggle-btn:hover {
@@ -188,12 +190,98 @@
     }
 
     .brand-mark img {
-      width: 180px;
-      height: 180px;
+      width: 120px;
+      height: 120px;
       object-fit: cover;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--box);
+    }
+
+    .brand-title {
+      margin: 10px 0 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: 0.04em;
+    }
+
+    /* Full-Bleed Hero Banner (tepi-ke-tepi bawah logo) */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      margin: 14px 0 32px;
+      padding: 0;
+      overflow: hidden;
+      background: var(--box);
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      min-height: 70vh;
+      max-height: 820px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 20px 40vh;
+      color: var(--white);
+      gap: 14px;
+    }
+
+    .hero-banner-tagline {
+      margin: 0;
+      font-family: 'Great Vibes', 'Playfair Display', cursive;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 5.8vw, 3.4rem);
+      line-height: 1.2;
+      /* Dua tone: atas cream, bawah brown (blend in) */
+      background: linear-gradient(180deg, #fff5e4 0%, #e5cda8 48%, #6b472b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      /* Outline gold halus */
+      -webkit-text-stroke: 0.6px rgba(212, 175, 55, 0.85);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+      max-width: 18ch;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-banner-overlay .shop-now-btn {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      color: #6b472b;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 8px 18px;
+      margin-top: 0;
+      border-radius: 0;
+      border: 1px solid rgba(107, 71, 43, 0.35);
+    }
+
+    .hero-banner-overlay .shop-now-btn:hover {
+      background: rgba(107, 71, 43, 0.85);
+      color: var(--white);
+    }
+
+    .hero-below-text {
+      text-align: center;
+      padding: 22px 20px 26px;
+    }
+
+    .hero-below-text .hero-note {
+      margin: 0 auto;
     }
 
     /* Hero / Title box */
@@ -496,6 +584,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       background: var(--wa-bg);
       border: 2px solid var(--wa-border);
       color: var(--white);
@@ -513,17 +602,80 @@
       opacity: 0.95;
     }
 
+    /* Customer details form */
+    .cust-form {
+      max-width: 480px;
+      margin: 16px auto 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cust-form-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+
+    .cust-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .cust-input:focus {
+      border-color: var(--black);
+    }
+
+    .cust-textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
     footer {
       border-top: 1px solid var(--line);
       padding: 24px 0 36px;
       font-size: 0.88rem;
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
     }
 
     footer a { color: var(--black); text-decoration: none; font-weight: 600; }
+
+    .ig-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: var(--white) !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border-radius: 0;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    .ig-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
 
     /* Lightbox modal */
     .lightbox {
@@ -582,29 +734,46 @@
 </head>
 <body>
   <div class="announcement-bar">
-    Everyday Instant Shawl · Singapore · Order via WhatsApp
+    Everyday Instant Shawl · Order via WhatsApp
   </div>
 
   <div class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand-mark" href="#top" aria-label="Haq Hijab SG">
-        <img src="logo.png" alt="Haq Hijab SG" onerror="this.src='https://placehold.co/180x180/c9b099/000000?text=HH'" />
+      <a class="brand-mark" href="#top" aria-label="Haq Hijab sg">
+        <img src="logo.png" alt="Haq Hijab sg" onerror="this.src='https://placehold.co/120x120/c9b099/000000?text=HH'" />
+        <span class="brand-title">Haq Hijab sg</span>
       </a>
-      <button type="button" class="bag-toggle-btn" id="openBagBtn">Bag (0)</button>
+      <button type="button" class="bag-toggle-btn" id="openBagBtn" aria-label="Open Bag">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </button>
     </div>
   </div>
 
-  <main class="wrap" id="top">
-    <header class="hero">
-      <div>
-        <div class="eyebrow">Everyday Instant Shawl · Singapore</div>
-        <h1>Haq Hijab SG</h1>
-        <p class="caption">Stun and Elegant at its Simplicity</p>
-        <p class="hero-note">One effortless instant shawl design in 7 everyday shades. Swipe inside any box to view photos.</p>
-        <a href="#colours" class="shop-now-btn">Shop 7 Colours</a>
-      </div>
-    </header>
+  <!-- Full-Bleed Hero Banner tepat di bawah logo -->
+  <section class="hero-banner" id="top">
+    <img
+      src="essential-colors.jpg"
+      alt="Haq Hijab Instant Shawl"
+      class="hero-banner-img"
+      onerror="this.src='https://placehold.co/1200x1400/e2d0bb/55605a?text=Haq+Hijab'"
+    />
+    <div class="hero-banner-overlay">
+      <p class="hero-banner-tagline">Slip On. Instant Elegance, Effortlessly.</p>
+      <a href="#colours" class="shop-now-btn">Shop Now</a>
+    </div>
+  </section>
 
+  <div class="wrap hero-below-text">
+    <div class="eyebrow">Everyday Instant Shawl</div>
+    <p class="caption">Elegance at its Simplicity</p>
+    <p class="hero-note">One effortless instant shawl design in 7 everyday shades. Swipe inside any box to view photos.</p>
+  </div>
+
+  <main class="wrap">
     <!-- Purpose & Styling Note -->
     <section id="about" style="margin: 0 0 36px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
       <p style="margin: 0; font-size: 0.96rem; line-height: 1.75; color: var(--ink); max-width: 68ch;">
@@ -628,7 +797,6 @@
     <section id="colours">
       <div class="sec-head">
         <h2>Instant Shawl — 7 Colours</h2>
-        <span>Swipe left / right inside each box</span>
       </div>
       <div class="cards-grid" id="cardsGrid"></div>
     </section>
@@ -637,7 +805,6 @@
     <section id="videos">
       <div class="sec-head">
         <h2>Video Clips — 7 Colours</h2>
-        <span>Swipe left / right for next colour</span>
       </div>
       <div class="colour-card" style="max-width: 520px; margin: 0 auto;">
         <div class="carousel-wrap">
@@ -655,14 +822,38 @@
         <h2>Order via WhatsApp</h2>
         <div class="quick-order-list" id="quickOrderList"></div>
         <div class="bag-list" id="bagList"></div>
+
+        <!-- Customer details form (main page) -->
+        <div class="cust-form">
+          <div class="cust-form-title">Delivery Details</div>
+          <input type="text" class="cust-input cust-name" placeholder="Full Name" aria-label="Full Name" />
+          <input type="tel" class="cust-input cust-phone" placeholder="Phone Number (e.g. 9123 4567)" aria-label="Phone Number" />
+          <textarea class="cust-input cust-textarea cust-address" placeholder="Delivery Address &amp; Postal Code" aria-label="Delivery Address"></textarea>
+        </div>
+
         <p id="orderSummaryText">Add your shades above or tap straight below to order at SGD 22.90 each.</p>
-        <a class="wa-btn" id="waLink" href="https://wa.me/6587852245" target="_blank" rel="noopener">WhatsApp +65 8785 2245</a>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+          <a class="wa-btn" id="waLink" href="https://wa.me/6587852245" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <a class="ig-btn" href="https://www.instagram.com/haq_hijabsg" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <span>Haq Hijab SG · Stun and Elegant at its Simplicity</span>
+    <span>Haq Hijab SG · Elegance at its Simplicity</span>
     <a href="https://www.instagram.com/haq_hijabsg" target="_blank" rel="noopener">@haq_hijabsg</a>
   </footer>
 
@@ -686,6 +877,12 @@
       <p style="font-size:0.9rem;color:var(--ink);">No shades added yet.</p>
     </div>
     <div class="bag-drawer-foot">
+      <div class="cust-form" style="margin: 0 0 6px; max-width: 100%;">
+        <div class="cust-form-title">Delivery Details</div>
+        <input type="text" class="cust-input cust-name" placeholder="Full Name" aria-label="Full Name" />
+        <input type="tel" class="cust-input cust-phone" placeholder="Phone Number" aria-label="Phone Number" />
+        <textarea class="cust-input cust-textarea cust-address" placeholder="Address &amp; Postal Code" aria-label="Delivery Address" style="min-height: 54px;"></textarea>
+      </div>
       <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--black);font-size:0.95rem;">
         <span>Total</span>
         <span id="drawerTotal">SGD 0.00</span>
@@ -894,12 +1091,66 @@
     const waLink = document.getElementById('waLink');
     const orderSummaryText = document.getElementById('orderSummaryText');
     const openBagBtn = document.getElementById('openBagBtn');
+    const bagCountEl = document.getElementById('bagCount');
     const closeBagBtn = document.getElementById('closeBagBtn');
     const bagOverlay = document.getElementById('bagOverlay');
     const bagDrawer = document.getElementById('bagDrawer');
     const drawerBagBody = document.getElementById('drawerBagBody');
     const drawerTotal = document.getElementById('drawerTotal');
     const drawerWaLink = document.getElementById('drawerWaLink');
+
+    const custDetails = { name: '', phone: '', address: '' };
+
+    function bindCustomerInputs() {
+      const bindGroup = (selector, field) => {
+        const inputs = document.querySelectorAll(selector);
+        inputs.forEach(input => {
+          input.addEventListener('input', () => {
+            custDetails[field] = input.value;
+            inputs.forEach(other => {
+              if (other !== input) other.value = input.value;
+            });
+            updateWhatsAppLinks();
+          });
+        });
+      };
+
+      bindGroup('.cust-name', 'name');
+      bindGroup('.cust-phone', 'phone');
+      bindGroup('.cust-address', 'address');
+    }
+
+    function updateWhatsAppLinks() {
+      const keys = Object.keys(bag);
+      let msg = '';
+
+      if (keys.length) {
+        let totalQty = 0;
+        const msgItems = keys.map(k => {
+          totalQty += bag[k];
+          return `- ${COLOURS.find(c => c.key === k).name} x${bag[k]}`;
+        }).join('\n');
+        const total = (totalQty * PRICE).toFixed(2);
+        msg = `Hi Haq Hijab SG, I'd like to order:\n${msgItems}\nTotal: SGD ${total}`;
+      } else {
+        msg = `Hi Haq Hijab SG, I'd like to place an order.`;
+      }
+
+      const name = custDetails.name.trim();
+      const phone = custDetails.phone.trim();
+      const address = custDetails.address.trim();
+
+      if (name || phone || address) {
+        msg += '\n\nDelivery Details:';
+        if (name) msg += `\nName: ${name}`;
+        if (phone) msg += `\nPhone: ${phone}`;
+        if (address) msg += `\nAddress: ${address}`;
+      }
+
+      const href = `https://wa.me/6587852245?text=${encodeURIComponent(msg)}`;
+      waLink.href = href;
+      drawerWaLink.href = href;
+    }
 
     function openBagDrawer() {
       bagOverlay.classList.add('open');
@@ -1070,11 +1321,10 @@
       if (!keys.length) {
         bagList.innerHTML = '<div style="text-align:center;">No shades added yet.</div>';
         orderSummaryText.textContent = 'Add your shades above or tap straight below to order at SGD 22.90 each.';
-        waLink.href = 'https://wa.me/6587852245';
-        openBagBtn.textContent = 'Bag (0)';
+        if (bagCountEl) bagCountEl.textContent = '0';
         drawerBagBody.innerHTML = '<p style="font-size:0.9rem;color:var(--ink);">No shades added yet.</p>';
         drawerTotal.textContent = 'SGD 0.00';
-        drawerWaLink.href = 'https://wa.me/6587852245';
+        updateWhatsAppLinks();
         renderQuickOrder();
         return;
       }
@@ -1091,36 +1341,16 @@
       });
 
       const total = (totalQty * PRICE).toFixed(2);
-      lines.push(`<div class="bag-item" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600;">
-        <span>Total <button class="bag-clear" type="button" id="clearBag">clear all</button></span>
-        <span>SGD ${total}</span>
-      </div>`);
-      bagList.innerHTML = lines.join('');
-
-      bagList.querySelectorAll('.bag-remove').forEach(btn => {
-        btn.onclick = () => {
-          delete bag[btn.dataset.k];
-          renderBag();
-        };
-      });
-
-      const clearBtn = document.getElementById('clearBag');
-      if (clearBtn) {
-        clearBtn.onclick = () => {
-          Object.keys(bag).forEach(k => delete bag[k]);
-          renderBag();
-        };
-      }
-
-      const msgItems = keys.map(k => `- ${COLOURS.find(c => c.key === k).name} x${bag[k]}`).join('\n');
-      const msg = `Hi Haq Hijab SG, I'd like to order:\n${msgItems}\nTotal: SGD ${total}`;
       orderSummaryText.textContent = `${totalQty} shawl(s) selected — SGD ${total}.`;
-      waLink.href = `https://wa.me/6587852245?text=${encodeURIComponent(msg)}`;
-      openBagBtn.textContent = `Bag (${totalQty})`;
+      if (bagCountEl) bagCountEl.textContent = `${totalQty}`;
       drawerTotal.textContent = `SGD ${total}`;
-      drawerWaLink.href = waLink.href;
-      drawerBagBody.innerHTML = lines.slice(0, -1).join('');
-      drawerBagBody.querySelectorAll('.bag-remove').forEach(btn => {
+      updateWhatsAppLinks();
+
+      const itemsHtml = lines.join('');
+      bagList.innerHTML = itemsHtml;
+      drawerBagBody.innerHTML = itemsHtml;
+
+      document.querySelectorAll('.bag-remove').forEach(btn => {
         btn.onclick = () => {
           delete bag[btn.dataset.k];
           renderBag();
@@ -1224,6 +1454,8 @@
 
         const vid = document.createElement('video');
         vid.controls = true;
+        vid.muted = true;
+        vid.defaultMuted = true;
         vid.preload = 'metadata';
         vid.playsInline = true;
         vid.innerHTML = `<source src="${v.src}" type="video/mp4" />`;
@@ -1252,6 +1484,7 @@
     renderCards();
     renderEssentialBox();
     renderVideoBox();
+    bindCustomerInputs();
     renderBag();
     syncMediaFromGitHub();
   </script>
