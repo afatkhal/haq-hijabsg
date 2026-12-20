@@ -1,770 +1,1330 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haq Hijab SG — Instant & Elegant Shawls</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#f4ede2',
-                        sand: '#e2d0bb',
-                        taupe: '#c9b099',
-                        mocha: '#9e8b79',
-                        sage: '#55605a',
-                        waGreen: '#25D366',
-                        waDark: '#128C7E'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-cream text-sage font-sans antialiased selection:bg-taupe selection:text-white">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haq Hijab SG — Instant Shawl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4ede2;
+      --box: #e2d0bb;
+      --title: #c9b099;
+      --active: #9e8b79;
+      --ink: #55605a;
+      --black: #000000;
+      --white: #ffffff;
+      --wa-bg: #6b8e78;
+      --wa-border: #7cfc00;
+      --line: rgba(85, 96, 90, 0.22);
+    }
 
-    <!-- Header -->
-    <header class="bg-sand border-b-2 border-taupe py-6 px-4 text-center shadow-sm">
-        <div class="max-w-4xl mx-auto flex flex-col items-center">
-            <img src="logo.png"
-                 onerror="this.onerror=null; this.src='https://placehold.co/150x150/c9b099/ffffff?text=Haq+Hijab+SG';"
-                 alt="Haq Hijab SG Logo"
-                 class="w-28 h-28 md:w-36 md:h-36 object-cover rounded-full border-4 border-cream shadow-md mb-2">
-        </div>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top editorial bar */
+    .announcement-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      font-weight: 500;
+    }
+
+    .topbar {
+      background: var(--bg);
+      position: relative;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 0 4px;
+      text-align: center;
+      position: relative;
+    }
+
+    .bag-toggle-btn {
+      position: absolute;
+      right: 0;
+      top: 18px;
+      background: transparent;
+      border: 1px solid var(--black);
+      color: var(--black);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 8px 14px;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    .bag-toggle-btn:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* Slide-out Order Bag Drawer (Shopify / Cakenis style) */
+    .bag-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 60;
+    }
+
+    .bag-overlay.open { display: block; }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(390px, 92vw);
+      height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--black);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .bag-drawer.open { transform: translateX(0); }
+
+    .bag-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bag-drawer-head h3 {
+      font-size: 1.1rem;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .bag-drawer-close {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--black);
+      width: 34px;
+      height: 34px;
+      border-radius: 0;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .bag-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .bag-drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shop-now-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 12px 24px;
+      border-radius: 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 0 4px;
+      text-align: center;
+    }
+
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .brand-mark img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--box);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .nav a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .nav a:hover { color: var(--black); }
+
+    /* Hero / Title box */
+    .hero {
+      margin: 12px 0 28px;
+      padding: 0;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--active);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      color: var(--black);
+      line-height: 1.1;
+    }
+
+    .caption {
+      margin: 10px 0 6px;
+      font-size: 1.05rem;
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    .hero-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+      max-width: 52ch;
+    }
+
+    .price-box {
+      text-align: right;
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .price-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .price-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    /* Section headings */
+    section { margin-bottom: 56px; }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.15rem;
+      color: var(--black);
+    }
+
+    .sec-head span {
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    /* Colour Cards Grid (1 card = 1 colour with swipeable media) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .colour-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .carousel-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      position: relative;
+    }
+
+    .carousel-slide img,
+    .carousel-slide video {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: var(--bg);
+    }
+
+    .carousel-slide img { cursor: zoom-in; }
+
+    .carousel-slide video { background: var(--black); }
+
+    .slide-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.58);
+      color: var(--white);
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .slide-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      pointer-events: none;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 0;
+      border: none;
+      background: rgba(244, 237, 226, 0.88);
+      color: var(--black);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .carousel-nav.prev { left: 8px; }
+    .carousel-nav.next { right: 8px; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-head h3 {
+      font-size: 1.2rem;
+      color: var(--black);
+    }
+
+    .card-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--black);
+      white-space: nowrap;
+    }
+
+    .card-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 0;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--black);
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--black);
+      font-size: 0.95rem;
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--active);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 0;
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    .add-btn:hover { opacity: 0.9; }
+
+    /* Quick bulk order list (all 7 colours with - qty +) */
+    .quick-order-list {
+      max-width: 480px;
+      margin: 16px auto 12px;
+      text-align: left;
+      padding: 0;
+    }
+
+    .quick-order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick-order-row:last-child { border-bottom: none; }
+
+    .quick-order-name {
+      font-weight: 500;
+      color: var(--black);
+      font-size: 0.95rem;
+    }
+
+    .bag-list {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin: 16px auto 20px;
+      max-width: 480px;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      color: var(--black);
+    }
+
+    .bag-remove, .bag-clear {
+      background: none;
+      border: none;
+      color: var(--ink);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.82rem;
+      margin-left: 8px;
+    }
+
+    /* Order bar */
+    .order-box {
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .order-box p {
+      margin: 8px auto 20px;
+      max-width: 48ch;
+      font-size: 0.94rem;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--wa-bg);
+      border: 2px solid var(--wa-border);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 28px;
+      border-radius: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .wa-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a { color: var(--black); text-decoration: none; font-weight: 600; }
+
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 50;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      text-align: center;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      color: var(--white);
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 0;
+      border: none;
+      background: var(--white);
+      color: var(--black);
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .price-box { text-align: left; border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    Everyday Instant Shawl · Singapore · Order via WhatsApp
+  </div>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-mark" href="#top" aria-label="Haq Hijab SG">
+        <img src="1000543338.png" alt="Haq Hijab SG" onerror="this.src='https://placehold.co/180x180/c9b099/000000?text=HH'" />
+      </a>
+      <button type="button" class="bag-toggle-btn" id="openBagBtn">Bag (0)</button>
+    </div>
+  </div>
+
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Everyday Instant Shawl · Singapore</div>
+        <h1>Haq Hijab SG</h1>
+        <p class="caption">Stun and Elegant at its Simplicity</p>
+        <p class="hero-note">One effortless instant shawl design in 7 everyday shades. Swipe inside any box to view photos &amp; clips.</p>
+        <a href="#colours" class="shop-now-btn">Shop 7 Colours</a>
+      </div>
     </header>
 
-    <!-- Main Title Banner -->
-    <div class="max-w-3xl mx-4 md:mx-auto mt-8 bg-taupe text-sage p-6 md:p-8 rounded-2xl text-center shadow-md">
-        <h1 class="font-heading text-3xl md:text-4xl font-bold text-black tracking-tight mb-2">Haq Hijab SG</h1>
-        <p class="text-white font-medium tracking-wider text-sm md:text-base mb-2">Instant and Elegant · Add its simplicity</p>
-        <p class="text-sage font-medium mb-3">Simple Tudung &amp; Instant Shawl</p>
-        <div class="inline-block bg-cream/90 px-5 py-1.5 rounded-full text-xl md:text-2xl font-bold text-black shadow-sm">
-            SGD 22.90
+    <!-- Purpose & Styling Note -->
+    <section id="about" style="margin: 0 0 36px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <p style="margin: 0; font-size: 0.96rem; line-height: 1.75; color: var(--ink); max-width: 68ch;">
+        Designed for effortless everyday wear, this instant shawl lets you slip it on and get ready in seconds or just a few minutes. No need to worry about modesty — the length drapes comfortably from your shoulders all the way below the chest. Versatile and easy to style, it pairs seamlessly with any outfit of the day.
+      </p>
+    </section>
+
+    <!-- Essential Colours Swipeable Box (pictures only) -->
+    <section id="essential">
+      <div class="colour-card" style="max-width: 520px; margin: 0 auto;">
+        <div class="carousel-wrap">
+          <div class="carousel-track" id="essentialTrack"></div>
+          <span class="slide-counter" id="essentialCounter">1 / 6</span>
+          <button type="button" class="carousel-nav prev" id="essentialPrev" aria-label="Previous essential image">‹</button>
+          <button type="button" class="carousel-nav next" id="essentialNext" aria-label="Next essential image">›</button>
         </div>
+      </div>
+    </section>
+
+    <!-- 7 Colour Boxes with swipeable media -->
+    <section id="colours">
+      <div class="sec-head">
+        <h2>Instant Shawl — 7 Colours</h2>
+        <span>Swipe left / right inside each box</span>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- 7 Colour Videos Swipeable Box -->
+    <section id="videos">
+      <div class="sec-head">
+        <h2>Video Clips — 7 Colours</h2>
+        <span>Swipe left / right for next colour</span>
+      </div>
+      <div class="colour-card" style="max-width: 520px; margin: 0 auto;">
+        <div class="carousel-wrap">
+          <div class="carousel-track" id="videoTrack"></div>
+          <span class="slide-counter" id="videoCounter">1 / 7</span>
+          <button type="button" class="carousel-nav prev" id="videoPrev" aria-label="Previous colour video">‹</button>
+          <button type="button" class="carousel-nav next" id="videoNext" aria-label="Next colour video">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp order -->
+    <section id="order">
+      <div class="order-box">
+        <h2>Order via WhatsApp</h2>
+        <div class="quick-order-list" id="quickOrderList"></div>
+        <div class="bag-list" id="bagList"></div>
+        <p id="orderSummaryText">Add your shades above or tap straight below to order at SGD 22.90 each.</p>
+        <a class="wa-btn" id="waLink" href="https://wa.me/6587852245" target="_blank" rel="noopener">WhatsApp +65 8785 2245</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Haq Hijab SG · Stun and Elegant at its Simplicity</span>
+    <a href="https://www.instagram.com/haq_hijabsg" target="_blank" rel="noopener">@haq_hijabsg</a>
+  </footer>
+
+  <!-- Full-screen image lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
+  </div>
 
-    <!-- Section 1: Colour Options (Interactive Model Preview with Swipe Carousel) -->
-    <section class="max-w-5xl mx-auto my-10 px-4">
-        <h2 class="font-heading text-xl md:text-2xl font-bold text-center bg-taupe text-black py-3 px-4 rounded-xl mb-6 shadow-sm">
-            Colour Options
-        </h2>
-
-        <!-- Colour Selector Pills -->
-        <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-8" id="color-buttons">
-            <button onclick="selectColor('midnight-black')" data-color="midnight-black" class="color-btn active bg-mocha text-white border border-mocha px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-neutral-900 border border-white/40"></span> Midnight Black
-            </button>
-            <button onclick="selectColor('taupe-brown')" data-color="taupe-brown" class="color-btn bg-sand text-sage border border-sage/30 hover:bg-mocha hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#8b735b] border border-white/40"></span> Taupe Brown
-            </button>
-            <button onclick="selectColor('nude-beige')" data-color="nude-beige" class="color-btn bg-sand text-sage border border-sage/30 hover:bg-mocha hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#d8c3a5] border border-sage/40"></span> Nude Beige
-            </button>
-            <button onclick="selectColor('charcoal-grey')" data-color="charcoal-grey" class="color-btn bg-sand text-sage border border-sage/30 hover:bg-mocha hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#4a4e54] border border-white/40"></span> Charcoal Grey
-            </button>
-            <button onclick="selectColor('navy-blue')" data-color="navy-blue" class="color-btn bg-sand text-sage border border-sage/30 hover:bg-mocha hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#1d2d44] border border-white/40"></span> Navy Blue
-            </button>
-            <button onclick="selectColor('powder-blue')" data-color="powder-blue" class="color-btn bg-sand text-sage border border-sage/30 hover:bg-mocha hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#a8c6df] border border-sage/40"></span> Powder Blue
-            </button>
-            <button onclick="selectColor('soft-lilac')" data-color="soft-lilac" class="color-btn bg-sand text-sage border border-sage/30 hover:bg-mocha hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#c8b6d6] border border-sage/40"></span> Soft Lilac
-            </button>
-        </div>
-
-        <!-- Featured Model Card with Swipeable Carousel -->
-        <div class="max-w-md mx-auto bg-sand p-5 rounded-2xl shadow-md text-center transition-all">
-            <div class="relative overflow-hidden rounded-xl mb-4 bg-cream group select-none" id="model-carousel">
-                <button onclick="prevModelSlide()" aria-label="Previous Image" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                    &#10094;
-                </button>
-                <button onclick="nextModelSlide()" aria-label="Next Image" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                    &#10095;
-                </button>
-
-                <div id="featured-model-track" class="flex transition-transform duration-300 ease-out touch-pan-y">
-                    <!-- Slides rendered dynamically via JS -->
-                </div>
-
-                <div id="model-slide-label" class="absolute bottom-3 left-3 bg-black/55 text-white text-xs font-medium px-2.5 py-1 rounded-full">
-                    Model 1
-                </div>
-
-                <div id="model-slide-dots" class="absolute bottom-3 right-3 flex gap-1.5">
-                    <!-- Dots rendered dynamically via JS -->
-                </div>
-            </div>
-
-            <h3 id="featured-model-title" class="font-heading text-xl font-bold text-black mb-1">Midnight Black</h3>
-            <p class="text-sm text-sage mb-4">Instant and Elegant · SGD 22.90</p>
-            <button onclick="addCurrentToOrder()" class="w-full bg-mocha hover:bg-sage text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-sm cursor-pointer">
-                + Add This Colour to Order
-            </button>
-        </div>
-    </section>
-
-    <!-- Section 2: Picture Gallery (Swipeable Carousel per Colour Group) -->
-    <section class="max-w-5xl mx-auto my-12 px-4">
-        <h2 class="font-heading text-xl md:text-2xl font-bold text-center bg-taupe text-black py-3 px-4 rounded-xl mb-8 shadow-sm">
-            Picture Gallery
-        </h2>
-        <div id="picture-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Dynamically populated swipeable cards for Essential Colours and each individual colour -->
-        </div>
-    </section>
-
-    <!-- Section 3: Video Clip Gallery -->
-    <section class="max-w-5xl mx-auto my-12 px-4">
-        <h2 class="font-heading text-xl md:text-2xl font-bold text-center bg-taupe text-black py-3 px-4 rounded-xl mb-8 shadow-sm">
-            Video Clip Gallery
-        </h2>
-        <div id="video-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Dynamically populated 360° video cards for every colour -->
-        </div>
-    </section>
-
-    <!-- Section 4: Interactive Order Builder & WhatsApp Checkout -->
-    <section id="order-section" class="max-w-3xl mx-4 md:mx-auto my-12 p-6 md:p-8 bg-sand rounded-2xl shadow-md text-center">
-        <h2 class="font-heading text-2xl font-bold text-black mb-2">Order Now</h2>
-        <p class="text-sage mb-6">Select your preferred colours and quantities below to automatically generate your WhatsApp message.</p>
-
-        <!-- Interactive Quantity Selectors -->
-        <div class="bg-white rounded-xl p-5 mb-6 text-left shadow-inner">
-            <h3 class="font-heading font-bold text-black border-b border-sand pb-2 mb-4">Select Colour &amp; Quantity (SGD 22.90 / piece)</h3>
-            <div id="order-items-list" class="space-y-3">
-                <!-- Dynamically generated rows -->
-            </div>
-
-            <!-- Live Summary -->
-            <div class="mt-5 pt-4 border-t border-sand flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <div class="text-sm text-sage">
-                    Total Items: <strong id="total-qty" class="text-black">0</strong> pcs
-                </div>
-                <div class="text-lg font-bold text-black">
-                    Total: SGD <span id="total-price">0.00</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Dynamic WhatsApp Button -->
-        <a id="whatsapp-order-btn" href="https://wa.me/6587852245" target="_blank" rel="noopener"
-           class="inline-flex items-center justify-center gap-3 bg-waGreen hover:bg-waDark text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transition-transform hover:scale-105 w-full sm:w-auto">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 0 1 2.9 7c0 5.46-4.44 9.86-9.93 9.86zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-            </svg>
-            Order via WhatsApp (+65 8785 2245)
-        </a>
-        <p class="text-xs text-sage/80 mt-3">Clicking the button above will open WhatsApp with your itemized order ready to send.</p>
-    </section>
-
-    <!-- Footer -->
-    <footer class="text-center py-8 px-4 text-sm text-sage border-t border-taupe/40">
-        <p>Follow us on Instagram:
-            <a href="https://www.instagram.com/haq_hijabsg" target="_blank" rel="noopener" class="font-bold text-black hover:underline">
-                @haq_hijabsg
-            </a>
-        </p>
-        <p class="mt-1 text-xs opacity-75">&copy; 2026 Haq Hijab SG. All rights reserved.</p>
-    </footer>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-black/85 text-white px-5 py-2.5 rounded-full text-sm font-medium shadow-lg pointer-events-none opacity-0 transition-opacity duration-300 z-50">
-        Added to order!
+  <!-- Slide-out Order Bag Drawer -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Order Bag">
+    <div class="bag-drawer-head">
+      <h3>Your Bag</h3>
+      <button type="button" class="bag-drawer-close" id="closeBagBtn" aria-label="Close bag">×</button>
     </div>
+    <div class="bag-drawer-body" id="drawerBagBody">
+      <p style="font-size:0.9rem;color:var(--ink);">No shades added yet.</p>
+    </div>
+    <div class="bag-drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--black);font-size:0.95rem;">
+        <span>Total</span>
+        <span id="drawerTotal">SGD 0.00</span>
+      </div>
+      <a class="wa-btn" id="drawerWaLink" href="https://wa.me/6587852245" target="_blank" rel="noopener" style="width:100%;font-size:0.92rem;padding:12px 18px;">Checkout via WhatsApp</a>
+    </div>
+  </aside>
 
-    <script>
-        const UNIT_PRICE = 22.90;
-        const PHONE_NUMBER = '6587852245';
+  <script>
+    const PRICE = 22.90;
 
-        // Colour options for Model Preview Carousel & Order Builder
-        const colours = [
-            {
-                id: 'midnight-black',
-                name: 'Midnight Black',
-                hex: '#1a1a1a',
-                imgs: ['midnight-black-model1.jpg', 'midnight-black-model2.jpg', 'midnight-black-model3.jpg']
-            },
-            {
-                id: 'taupe-brown',
-                name: 'Taupe Brown',
-                hex: '#8b735b',
-                imgs: ['taupe-brown-model1.jpg', 'taupe-brown-model2.jpg', 'taupe-brown-model3.jpg']
-            },
-            {
-                id: 'nude-beige',
-                name: 'Nude Beige',
-                hex: '#d8c3a5',
-                imgs: ['nude-beige-model1.jpg', 'nude-beige-model2.jpg', 'nude-beige-model3.jpg']
-            },
-            {
-                id: 'charcoal-grey',
-                name: 'Charcoal Grey',
-                hex: '#4a4e54',
-                imgs: ['charcoal-grey-model1.jpg', 'charcoal-grey-model2.jpg', 'charcoal-grey-model3.jpg']
-            },
-            {
-                id: 'navy-blue',
-                name: 'Navy Blue',
-                hex: '#1d2d44',
-                imgs: ['navy-blue-model1.jpg', 'navy-blue-model2.jpg', 'navy-blue-model3.jpg']
-            },
-            {
-                id: 'powder-blue',
-                name: 'Powder Blue',
-                hex: '#a8c6df',
-                imgs: ['powder-blue-model1.jpg', 'powder-blue-model2.jpg', 'powder-blue-model3.jpg']
-            },
-            {
-                id: 'soft-lilac',
-                name: 'Soft Lilac',
-                hex: '#c8b6d6',
-                imgs: ['soft-lilac-model1.jpg', 'soft-lilac-model2.jpg', 'soft-lilac-model3.jpg']
-            }
-        ];
+    // 1 shawl type, 7 colour boxes — each box holds its own swipeable photos & clips
+    const COLOURS = [
+      {
+        key: 'midnight-black',
+        name: 'Midnight Black',
+        note: 'Deep staple shade that pairs cleanly with workwear and casual basics.',
+        media: [
+          { type: 'img', src: '1000542630.jpg' },
+          { type: 'img', src: '1000542219.jpg' },
+          { type: 'img', src: '1000543350.jpg' },
+          { type: 'img', src: '1000542712.jpg' },
+          { type: 'img', src: '1000542710.jpg' },
+          { type: 'img', src: '1000542708.jpg' },
+          { type: 'img', src: '1000542709.jpg' },
+          { type: 'img', src: '1000542666.jpg' },
+          { type: 'img', src: '1000542664.jpg' }
+        ]
+      },
+      {
+        key: 'taupe-brown',
+        name: 'Taupe Brown',
+        note: 'Soft earthy neutral with a quiet, warm finish.',
+        media: [
+          { type: 'img', src: 'taupe-brown-model1.jpg' },
+          { type: 'img', src: 'taupe-brown-model2.jpg' },
+          { type: 'img', src: 'taupe-brown-pic1.jpg' },
+          { type: 'img', src: 'taupe-brown-pic2.jpg' },
+          { type: 'img', src: 'taupe-brown-pic3.jpg' },
+          { type: 'video', src: 'taupe-brown-clip1.mp4' },
+          { type: 'video', src: 'taupe-brown-clip2.mp4' }
+        ]
+      },
+      {
+        key: 'nude-beige',
+        name: 'Nude Beige',
+        note: 'Light sandy tone for bright daylight styling.',
+        media: [
+          { type: 'img', src: 'nude-beige-model1.jpg' },
+          { type: 'img', src: 'nude-beige-model2.jpg' },
+          { type: 'img', src: 'nude-beige-pic1.jpg' },
+          { type: 'img', src: 'nude-beige-pic2.jpg' },
+          { type: 'img', src: 'nude-beige-pic3.jpg' },
+          { type: 'img', src: 'nude-beige-pic4.jpg' },
+          { type: 'img', src: 'nude-beige-pic5.jpg' },
+          { type: 'video', src: 'nude-beige-clip1.mp4' }
+        ]
+      },
+      {
+        key: 'charcoal-grey',
+        name: 'Charcoal Grey',
+        note: 'Muted slate alternative when pure black feels too sharp.',
+        media: [
+          { type: 'img', src: '1000542624.jpg' },
+          { type: 'img', src: '1000540205.jpg' },
+          { type: 'img', src: '1000542201.jpg' },
+          { type: 'img', src: '1000542980.jpg' },
+          { type: 'img', src: '1000542700.jpg' },
+          { type: 'img', src: '1000542699.jpg' },
+          { type: 'img', src: '1000542698.jpg' },
+          { type: 'img', src: '1000542660.jpg' }
+        ]
+      },
+      {
+        key: 'navy-blue',
+        name: 'Navy Blue',
+        note: 'Structured evening-to-office blue with effortless fall.',
+        media: [
+          { type: 'img', src: 'navy-blue-model2.jpg' },
+          { type: 'img', src: 'navy-blue-model3.jpg' },
+          { type: 'img', src: 'navy-blue-pic1.jpg' },
+          { type: 'img', src: 'navy-blue-pic2.jpg' },
+          { type: 'img', src: 'navy-blue-pic3.jpg' },
+          { type: 'img', src: 'navy-blue-pic4.jpg' },
+          { type: 'img', src: 'navy-blue-pic5.jpg' }
+        ]
+      },
+      {
+        key: 'powder-blue',
+        name: 'Powder Blue',
+        note: 'Airy pastel blue that keeps daytime outfits fresh.',
+        media: [
+          { type: 'img', src: 'powder-blue-model1.jpg' },
+          { type: 'img', src: 'powder-blue-model2.jpg' },
+          { type: 'img', src: 'powder-blue-model3.jpg' },
+          { type: 'img', src: 'powder-blue-pic1.jpg' },
+          { type: 'img', src: 'powder-blue-pic2.jpg' },
+          { type: 'img', src: 'powder-blue-pic3.jpg' },
+          { type: 'img', src: 'powder-blue-pic4.jpg' },
+          { type: 'img', src: 'powder-blue-pic5.jpg' },
+          { type: 'img', src: 'powder-blue-pic6.jpg' },
+          { type: 'img', src: 'powder-blue-pic7.jpg' },
+          { type: 'video', src: 'powder-blue-clip1.mp4' }
+        ]
+      },
+      {
+        key: 'soft-lilac',
+        name: 'Soft Lilac',
+        note: 'Gentle lavender tint for understated colour.',
+        media: [
+          { type: 'img', src: 'soft-lilac-model1.jpg' },
+          { type: 'img', src: 'soft-lilac-model2.jpg' },
+          { type: 'img', src: 'soft-lilac-pic1.jpg' },
+          { type: 'img', src: 'soft-lilac-pic2.jpg' },
+          { type: 'img', src: 'soft-lilac-pic3.jpg' },
+          { type: 'img', src: 'soft-lilac-pic4.jpg' },
+          { type: 'img', src: 'soft-lilac-pic5.jpg' },
+          { type: 'video', src: 'soft-lilac-clip1.mp4' }
+        ]
+      }
+    ];
 
-        // Grouped Picture Gallery Carousels (1 swipeable box per group)
-        const galleryGroups = [
-            {
-                id: 'essential-colours',
-                title: 'Essential Colours',
-                imgs: [
-                    'essential-colors.jpg',
-                    'essential-colours-pic1.jpg',
-                    'essential-colours-pic2.jpg',
-                    'essential-colours-pic3.jpg',
-                    'essential-colours-pic4.jpg',
-                    'essential-colours-pic5.jpg'
-                ]
-            },
-            {
-                id: 'midnight-black-pics',
-                title: 'Midnight Black',
-                imgs: [
-                    'midnight-black-pic1.jpg',
-                    'midnight-black-pic2.jpg',
-                    'midnight-black-pic3.jpg'
-                ]
-            },
-            {
-                id: 'taupe-brown-pics',
-                title: 'Taupe Brown',
-                imgs: [
-                    'taupe-brown-pic1.jpg',
-                    'taupe-brown-pic2.jpg',
-                    'taupe-brown-pic3.jpg'
-                ]
-            },
-            {
-                id: 'nude-beige-pics',
-                title: 'Nude Beige',
-                imgs: [
-                    'nude-beige-pic1.jpg',
-                    'nude-beige-pic2.jpg',
-                    'nude-beige-pic3.jpg'
-                ]
-            },
-            {
-                id: 'charcoal-grey-pics',
-                title: 'Charcoal Grey',
-                imgs: [
-                    'charcoal-grey-pic1.jpg',
-                    'charcoal-grey-pic2.jpg',
-                    'charcoal-grey-pic3.jpg'
-                ]
-            },
-            {
-                id: 'navy-blue-pics',
-                title: 'Navy Blue',
-                imgs: [
-                    'navy-blue-pic1.jpg',
-                    'navy-blue-pic2.jpg',
-                    'navy-blue-pic3.jpg'
-                ]
-            },
-            {
-                id: 'powder-blue-pics',
-                title: 'Powder Blue',
-                imgs: [
-                    'powder-blue-pic1.jpg',
-                    'powder-blue-pic2.jpg',
-                    'powder-blue-pic3.jpg'
-                ]
-            },
-            {
-                id: 'soft-lilac-pics',
-                title: 'Soft Lilac',
-                imgs: [
-                    'soft-lilac-pic1.jpg',
-                    'soft-lilac-pic2.jpg',
-                    'soft-lilac-pic3.jpg'
-                ]
-            }
-        ];
+    // 6 Essential pictures (swipe only, no text)
+    const ESSENTIAL_PICS = [
+      '1000542197.jpg',
+      'essential-colors.jpg',
+      'essential-colours-pic1.jpg',
+      'essential-colours-pic2.jpg',
+      'essential-colours-pic3.jpg',
+      'essential-colours-pic4.jpg',
+      'essential-colours-pic5.jpg'
+    ];
 
-        // Track active slide index for each gallery carousel
-        const gallerySlideState = {};
-        galleryGroups.forEach(group => {
-            gallerySlideState[group.id] = 0;
+    // 7 Colour videos (swipe left/right to see next colour)
+    const COLOUR_VIDEOS = [
+      { label: 'Midnight Black', src: 'midnight-black-clip1.mp4' },
+      { label: 'Taupe Brown', src: 'taupe-brown-clip1.mp4' },
+      { label: 'Nude Beige', src: 'nude-beige-clip1.mp4' },
+      { label: 'Charcoal Grey', src: 'charcoal-grey-clip1.mp4' },
+      { label: 'Navy Blue', src: 'navy-blue-clip1.mp4' },
+      { label: 'Powder Blue', src: 'powder-blue-clip1.mp4' },
+      { label: 'Soft Lilac', src: 'soft-lilac-clip1.mp4' }
+    ];
+
+    const GITHUB_USER = 'AfatKhal';
+    const GITHUB_REPO = 'haq-hijab-sg';
+
+    // Auto-detect all images & videos directly from GitHub repo folder
+    async function syncMediaFromGitHub() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents`);
+        if (!res.ok) return;
+
+        const files = await res.json();
+        if (!Array.isArray(files)) return;
+
+        const imgExt = /\.(jpe?g|png|webp)$/i;
+        const vidExt = /\.(mp4|mov|webm)$/i;
+
+        // Sort alphabetically so model1, pic1, clip1 stay neat
+        const mediaFiles = files
+          .filter(f => f.type === 'file' && (imgExt.test(f.name) || vidExt.test(f.name)))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+        // 1. Auto-update Essential images
+        const foundEssentials = mediaFiles
+          .filter(f => /^essential[-_]/i.test(f.name) && imgExt.test(f.name))
+          .map(f => f.name);
+        if (foundEssentials.length) {
+          ESSENTIAL_PICS.splice(0, ESSENTIAL_PICS.length, ...foundEssentials);
+        }
+
+        // 2. Auto-update each of the 7 colour boxes & videos
+        const foundVideos = [];
+        COLOURS.forEach(c => {
+          const prefix = new RegExp(`^${c.key}[-_]`, 'i');
+          const matches = mediaFiles.filter(f => prefix.test(f.name));
+
+          if (matches.length) {
+            c.media = matches.map(f => ({
+              type: vidExt.test(f.name) ? 'video' : 'img',
+              src: f.name
+            }));
+          }
+
+          matches
+            .filter(f => vidExt.test(f.name))
+            .forEach(f => foundVideos.push({ label: c.name, src: f.name }));
         });
 
-        // Video Clip Gallery groups (every colour with "360°" label)
-        const videoGroups = [
-            {
-                id: 'midnight-black-vid',
-                title: 'Midnight Black 360°',
-                clips: ['midnight-black-clip1.mp4']
-            },
-            {
-                id: 'taupe-brown-vid',
-                title: 'Taupe Brown 360°',
-                clips: ['taupe-brown-clip1.mp4', 'taupe-brown-clip2.mp4']
-            },
-            {
-                id: 'nude-beige-vid',
-                title: 'Nude Beige 360°',
-                clips: ['nude-beige-clip1.mp4']
-            },
-            {
-                id: 'charcoal-grey-vid',
-                title: 'Charcoal Grey 360°',
-                clips: ['charcoal-grey-clip1.mp4']
-            },
-            {
-                id: 'navy-blue-vid',
-                title: 'Navy Blue 360°',
-                clips: ['navy-blue-clip1.mp4']
-            },
-            {
-                id: 'powder-blue-vid',
-                title: 'Powder Blue 360°',
-                clips: ['powder-blue-clip1.mp4']
-            },
-            {
-                id: 'soft-lilac-vid',
-                title: 'Soft Lilac 360°',
-                clips: ['soft-lilac-clip1.mp4']
-            }
-        ];
+        if (foundVideos.length) {
+          COLOUR_VIDEOS.splice(0, COLOUR_VIDEOS.length, ...foundVideos);
+        }
 
-        // Track active slide index for each video carousel
-        const videoSlideState = {};
-        videoGroups.forEach(group => {
-            videoSlideState[group.id] = 0;
+        // Re-render sections with the latest GitHub files
+        renderEssentialBox();
+        renderCards();
+        renderVideoBox();
+      } catch (err) {
+        // Fallback silently to default hardcoded lists
+      }
+    }
+
+    const bag = {};
+    const cardsGrid = document.getElementById('cardsGrid');
+    const quickOrderList = document.getElementById('quickOrderList');
+    const bagList = document.getElementById('bagList');
+    const waLink = document.getElementById('waLink');
+    const orderSummaryText = document.getElementById('orderSummaryText');
+    const openBagBtn = document.getElementById('openBagBtn');
+    const closeBagBtn = document.getElementById('closeBagBtn');
+    const bagOverlay = document.getElementById('bagOverlay');
+    const bagDrawer = document.getElementById('bagDrawer');
+    const drawerBagBody = document.getElementById('drawerBagBody');
+    const drawerTotal = document.getElementById('drawerTotal');
+    const drawerWaLink = document.getElementById('drawerWaLink');
+
+    function openBagDrawer() {
+      bagOverlay.classList.add('open');
+      bagDrawer.classList.add('open');
+    }
+
+    function closeBagDrawer() {
+      bagOverlay.classList.remove('open');
+      bagDrawer.classList.remove('open');
+    }
+
+    openBagBtn.onclick = openBagDrawer;
+    closeBagBtn.onclick = closeBagDrawer;
+    bagOverlay.onclick = closeBagDrawer;
+
+    // Lightbox modal helpers
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    lightboxClose.onclick = closeLightbox;
+    lightbox.onclick = (e) => {
+      if (e.target === lightbox) closeLightbox();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function placeholderFor(label) {
+      return `https://placehold.co/600x800/e2d0bb/55605a?text=${encodeURIComponent(label)}`;
+    }
+
+    function renderCards() {
+      cardsGrid.innerHTML = '';
+
+      COLOURS.forEach(c => {
+        let qty = 1;
+
+        const card = document.createElement('article');
+        card.className = 'colour-card';
+
+        // Swipeable carousel wrapper
+        const cWrap = document.createElement('div');
+        cWrap.className = 'carousel-wrap';
+
+        const track = document.createElement('div');
+        track.className = 'carousel-track';
+
+        c.media.forEach((m, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+
+          if (m.type === 'video') {
+            const vid = document.createElement('video');
+            vid.controls = true;
+            vid.preload = 'metadata';
+            vid.playsInline = true;
+            vid.innerHTML = `<source src="${m.src}" type="video/mp4" />`;
+            slide.appendChild(vid);
+          } else {
+            const img = document.createElement('img');
+            img.src = m.src;
+            img.alt = `${c.name} ${idx + 1}`;
+            img.loading = 'lazy';
+            img.onerror = () => { img.src = placeholderFor(c.name); };
+            img.onclick = () => openLightbox(img.src, c.name);
+            slide.appendChild(img);
+          }
+
+          track.appendChild(slide);
         });
 
-        // Order cart state
-        const cart = {};
-        colours.forEach(c => cart[c.id] = 0);
+        const counter = document.createElement('span');
+        counter.className = 'slide-counter';
+        counter.textContent = `1 / ${c.media.length}`;
 
-        let currentSelectedId = 'midnight-black';
-        let currentSlideIndex = 0;
-        let touchStartX = 0;
-        let touchEndX = 0;
+        track.addEventListener('scroll', () => {
+          const slideW = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / slideW) + 1;
+          counter.textContent = `${Math.min(Math.max(idx, 1), c.media.length)} / ${c.media.length}`;
+        }, { passive: true });
 
-        // Render Picture Gallery with one swipeable carousel card per colour group
-        function renderGallery() {
-            const grid = document.getElementById('picture-gallery-grid');
-            if (!grid) return;
+        cWrap.appendChild(track);
+        cWrap.appendChild(counter);
 
-            grid.innerHTML = galleryGroups.map(group => `
-                <div class="bg-sand p-4 rounded-2xl shadow-sm flex flex-col justify-between">
-                    <div class="relative overflow-hidden rounded-xl mb-3 bg-cream group select-none" id="carousel-${group.id}">
-                        <button onclick="prevGallerySlide('${group.id}')" aria-label="Previous ${group.title} Image" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                            &#10094;
-                        </button>
-                        <button onclick="nextGallerySlide('${group.id}')" aria-label="Next ${group.title} Image" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                            &#10095;
-                        </button>
+        if (c.media.length > 1) {
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'carousel-nav prev';
+          prevBtn.setAttribute('aria-label', `Previous ${c.name} image`);
+          prevBtn.textContent = '‹';
+          prevBtn.onclick = () => { track.scrollLeft -= track.clientWidth; };
 
-                        <div id="track-${group.id}" class="flex transition-transform duration-300 ease-out touch-pan-y">
-                            ${group.imgs.map((imgSrc, idx) => `
-                                <div class="w-full flex-shrink-0">
-                                    <img src="${imgSrc}"
-                                         onerror="this.onerror=null; this.src='https://placehold.co/400x500/e2d0bb/55605a?text=${encodeURIComponent(group.title + ' ' + (idx + 1))}';"
-                                         alt="${group.title} ${idx + 1}"
-                                         class="w-full h-80 object-cover">
-                                </div>
-                            `).join('')}
-                        </div>
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'carousel-nav next';
+          nextBtn.setAttribute('aria-label', `Next ${c.name} image`);
+          nextBtn.textContent = '›';
+          nextBtn.onclick = () => { track.scrollLeft += track.clientWidth; };
 
-                        <div id="label-${group.id}" class="absolute bottom-2.5 left-2.5 bg-black/55 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
-                            1 / ${group.imgs.length}
-                        </div>
-
-                        <div id="dots-${group.id}" class="absolute bottom-2.5 right-2.5 flex gap-1">
-                            ${group.imgs.map((_, idx) => `
-                                <button onclick="goToGallerySlide('${group.id}', ${idx})" aria-label="Slide ${idx + 1}" class="w-2 h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-white scale-110' : 'bg-white/50'}"></button>
-                            `).join('')}
-                        </div>
-                    </div>
-                    <h3 class="font-heading font-semibold text-center text-sage">${group.title}</h3>
-                </div>
-            `).join('');
-
-            galleryGroups.forEach(group => initGallerySwipe(group.id));
+          cWrap.appendChild(prevBtn);
+          cWrap.appendChild(nextBtn);
         }
 
-        function updateGalleryCarousel(groupId) {
-            const group = galleryGroups.find(g => g.id === groupId);
-            if (!group) return;
-            const currentIdx = gallerySlideState[groupId] || 0;
-            const track = document.getElementById(`track-${groupId}`);
-            const label = document.getElementById(`label-${groupId}`);
-            const dots = document.querySelectorAll(`#dots-${groupId} button`);
+        // Card info + price
+        const head = document.createElement('div');
+        head.className = 'card-head';
+        head.innerHTML = `<h3>${c.name}</h3><span class="card-price">SGD ${PRICE.toFixed(2)}</span>`;
 
-            if (track) {
-                track.style.transform = `translateX(-${currentIdx * 100}%)`;
-            }
-            if (label) {
-                label.textContent = `${currentIdx + 1} / ${group.imgs.length}`;
-            }
-            dots.forEach((dot, idx) => {
-                if (idx === currentIdx) {
-                    dot.classList.add('bg-white', 'scale-110');
-                    dot.classList.remove('bg-white/50');
-                } else {
-                    dot.classList.remove('bg-white', 'scale-110');
-                    dot.classList.add('bg-white/50');
-                }
-            });
-        }
+        const note = document.createElement('p');
+        note.className = 'card-note';
+        note.textContent = c.note;
 
-        function goToGallerySlide(groupId, index) {
-            const group = galleryGroups.find(g => g.id === groupId);
-            if (!group) return;
-            gallerySlideState[groupId] = (index + group.imgs.length) % group.imgs.length;
-            updateGalleryCarousel(groupId);
-        }
+        // Qty + Add to Order
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
 
-        function nextGallerySlide(groupId) {
-            goToGallerySlide(groupId, (gallerySlideState[groupId] || 0) + 1);
-        }
+        const qtyCtrl = document.createElement('div');
+        qtyCtrl.className = 'qty-control';
 
-        function prevGallerySlide(groupId) {
-            goToGallerySlide(groupId, (gallerySlideState[groupId] || 0) - 1);
-        }
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.className = 'qty-btn';
+        minus.textContent = '−';
 
-        function initGallerySwipe(groupId) {
-            const carousel = document.getElementById(`carousel-${groupId}`);
-            if (!carousel) return;
-            let startX = 0;
-            let endX = 0;
+        const qNum = document.createElement('span');
+        qNum.className = 'qty-num';
+        qNum.textContent = qty;
 
-            carousel.addEventListener('touchstart', (e) => {
-                startX = e.changedTouches[0].screenX;
-            }, { passive: true });
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'qty-btn';
+        plus.textContent = '+';
 
-            carousel.addEventListener('touchend', (e) => {
-                endX = e.changedTouches[0].screenX;
-                const diff = startX - endX;
-                if (Math.abs(diff) > 40) {
-                    if (diff > 0) {
-                        nextGallerySlide(groupId);
-                    } else {
-                        prevGallerySlide(groupId);
-                    }
-                }
-            }, { passive: true });
-        }
+        minus.onclick = () => { if (qty > 1) { qty -= 1; qNum.textContent = qty; } };
+        plus.onclick = () => { qty += 1; qNum.textContent = qty; };
 
-        // Render Video Clip Gallery (adds swipe controls only if a colour has > 1 clip)
-        function renderVideoGallery() {
-            const grid = document.getElementById('video-gallery-grid');
-            if (!grid) return;
+        qtyCtrl.appendChild(minus);
+        qtyCtrl.appendChild(qNum);
+        qtyCtrl.appendChild(plus);
 
-            grid.innerHTML = videoGroups.map(group => {
-                const hasMultiple = group.clips.length > 1;
-                return `
-                    <div class="bg-sand p-4 rounded-2xl shadow-sm flex flex-col justify-between">
-                        <div class="relative overflow-hidden rounded-xl mb-3 bg-black select-none" id="vid-carousel-${group.id}">
-                            ${hasMultiple ? `
-                                <button onclick="prevVideoSlide('${group.id}')" aria-label="Previous ${group.title} Video" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                                    &#10094;
-                                </button>
-                                <button onclick="nextVideoSlide('${group.id}')" aria-label="Next ${group.title} Video" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer">
-                                    &#10095;
-                                </button>
-                            ` : ''}
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'add-btn';
+        addBtn.textContent = 'Add to Order';
+        addBtn.onclick = () => {
+          bag[c.key] = (bag[c.key] || 0) + qty;
+          qty = 1;
+          qNum.textContent = qty;
+          addBtn.textContent = 'Added ✓';
+          setTimeout(() => { addBtn.textContent = 'Add to Order'; }, 900);
+          renderBag();
+          openBagDrawer();
+        };
 
-                            <div id="vid-track-${group.id}" class="flex transition-transform duration-300 ease-out touch-pan-y">
-                                ${group.clips.map(clipSrc => `
-                                    <div class="w-full flex-shrink-0">
-                                        <video controls preload="metadata" class="w-full h-80 object-cover bg-black">
-                                            <source src="${clipSrc}" type="video/mp4">
-                                        </video>
-                                    </div>
-                                `).join('')}
-                            </div>
+        actions.appendChild(qtyCtrl);
+        actions.appendChild(addBtn);
 
-                            ${hasMultiple ? `
-                                <div id="vid-label-${group.id}" class="absolute top-2.5 left-2.5 bg-black/60 text-white text-xs font-medium px-2.5 py-0.5 rounded-full pointer-events-none">
-                                    1 / ${group.clips.length}
-                                </div>
-                                <div id="vid-dots-${group.id}" class="absolute top-2.5 right-2.5 flex gap-1.5 z-10">
-                                    ${group.clips.map((_, idx) => `
-                                        <button onclick="goToVideoSlide('${group.id}', ${idx})" aria-label="Video ${idx + 1}" class="w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-white scale-110' : 'bg-white/50'}"></button>
-                                    `).join('')}
-                                </div>
-                            ` : ''}
-                        </div>
-                        <h3 class="font-heading font-semibold text-center text-sage">${group.title}</h3>
-                    </div>
-                `;
-            }).join('');
+        card.appendChild(cWrap);
+        card.appendChild(head);
+        card.appendChild(note);
+        card.appendChild(actions);
+        cardsGrid.appendChild(card);
+      });
+    }
 
-            videoGroups.forEach(group => {
-                if (group.clips.length > 1) {
-                    initVideoSwipe(group.id);
-                }
-            });
-        }
+    function renderBag() {
+      const keys = Object.keys(bag);
+      if (!keys.length) {
+        bagList.innerHTML = '<div style="text-align:center;">No shades added yet.</div>';
+        orderSummaryText.textContent = 'Add your shades above or tap straight below to order at SGD 22.90 each.';
+        waLink.href = 'https://wa.me/6587852245';
+        openBagBtn.textContent = 'Bag (0)';
+        drawerBagBody.innerHTML = '<p style="font-size:0.9rem;color:var(--ink);">No shades added yet.</p>';
+        drawerTotal.textContent = 'SGD 0.00';
+        drawerWaLink.href = 'https://wa.me/6587852245';
+        renderQuickOrder();
+        return;
+      }
 
-        function updateVideoCarousel(groupId) {
-            const group = videoGroups.find(g => g.id === groupId);
-            if (!group) return;
-            const currentIdx = videoSlideState[groupId] || 0;
-            const track = document.getElementById(`vid-track-${groupId}`);
-            const label = document.getElementById(`vid-label-${groupId}`);
-            const dots = document.querySelectorAll(`#vid-dots-${groupId} button`);
+      let totalQty = 0;
+      const lines = keys.map(k => {
+        const count = bag[k];
+        totalQty += count;
+        const label = COLOURS.find(c => c.key === k).name;
+        return `<div class="bag-item">
+          <span>${label} × ${count}</span>
+          <span>SGD ${(count * PRICE).toFixed(2)} <button class="bag-remove" type="button" data-k="${k}">remove</button></span>
+        </div>`;
+      });
 
-            // Pause any playing videos in this card when switching slides
-            if (track) {
-                track.querySelectorAll('video').forEach(v => v.pause());
-                track.style.transform = `translateX(-${currentIdx * 100}%)`;
-            }
-            if (label) {
-                label.textContent = `${currentIdx + 1} / ${group.clips.length}`;
-            }
-            dots.forEach((dot, idx) => {
-                if (idx === currentIdx) {
-                    dot.classList.add('bg-white', 'scale-110');
-                    dot.classList.remove('bg-white/50');
-                } else {
-                    dot.classList.remove('bg-white', 'scale-110');
-                    dot.classList.add('bg-white/50');
-                }
-            });
-        }
+      const total = (totalQty * PRICE).toFixed(2);
+      lines.push(`<div class="bag-item" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600;">
+        <span>Total <button class="bag-clear" type="button" id="clearBag">clear all</button></span>
+        <span>SGD ${total}</span>
+      </div>`);
+      bagList.innerHTML = lines.join('');
 
-        function goToVideoSlide(groupId, index) {
-            const group = videoGroups.find(g => g.id === groupId);
-            if (!group) return;
-            videoSlideState[groupId] = (index + group.clips.length) % group.clips.length;
-            updateVideoCarousel(groupId);
-        }
+      bagList.querySelectorAll('.bag-remove').forEach(btn => {
+        btn.onclick = () => {
+          delete bag[btn.dataset.k];
+          renderBag();
+        };
+      });
 
-        function nextVideoSlide(groupId) {
-            goToVideoSlide(groupId, (videoSlideState[groupId] || 0) + 1);
-        }
+      const clearBtn = document.getElementById('clearBag');
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          Object.keys(bag).forEach(k => delete bag[k]);
+          renderBag();
+        };
+      }
 
-        function prevVideoSlide(groupId) {
-            goToVideoSlide(groupId, (videoSlideState[groupId] || 0) - 1);
-        }
+      const msgItems = keys.map(k => `- ${COLOURS.find(c => c.key === k).name} x${bag[k]}`).join('\n');
+      const msg = `Hi Haq Hijab SG, I'd like to order:\n${msgItems}\nTotal: SGD ${total}`;
+      orderSummaryText.textContent = `${totalQty} shawl(s) selected — SGD ${total}.`;
+      waLink.href = `https://wa.me/6587852245?text=${encodeURIComponent(msg)}`;
+      openBagBtn.textContent = `Bag (${totalQty})`;
+      drawerTotal.textContent = `SGD ${total}`;
+      drawerWaLink.href = waLink.href;
+      drawerBagBody.innerHTML = lines.slice(0, -1).join('');
+      drawerBagBody.querySelectorAll('.bag-remove').forEach(btn => {
+        btn.onclick = () => {
+          delete bag[btn.dataset.k];
+          renderBag();
+        };
+      });
+      renderQuickOrder();
+    }
 
-        function initVideoSwipe(groupId) {
-            const carousel = document.getElementById(`vid-carousel-${groupId}`);
-            if (!carousel) return;
-            let startX = 0;
-            let endX = 0;
+    function renderQuickOrder() {
+      quickOrderList.innerHTML = '';
+      COLOURS.forEach(c => {
+        const count = bag[c.key] || 0;
+        const row = document.createElement('div');
+        row.className = 'quick-order-row';
 
-            carousel.addEventListener('touchstart', (e) => {
-                startX = e.changedTouches[0].screenX;
-            }, { passive: true });
+        const name = document.createElement('span');
+        name.className = 'quick-order-name';
+        name.textContent = c.name;
 
-            carousel.addEventListener('touchend', (e) => {
-                endX = e.changedTouches[0].screenX;
-                const diff = startX - endX;
-                if (Math.abs(diff) > 40) {
-                    if (diff > 0) {
-                        nextVideoSlide(groupId);
-                    } else {
-                        prevVideoSlide(groupId);
-                    }
-                }
-            }, { passive: true });
-        }
+        const ctrl = document.createElement('div');
+        ctrl.className = 'qty-control';
 
-        // Switch Featured Model Preview & Reset Carousel
-        function selectColor(colorId) {
-            currentSelectedId = colorId;
-            currentSlideIndex = 0;
-            const colorObj = colours.find(c => c.id === colorId);
-            if (!colorObj) return;
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.className = 'qty-btn';
+        minus.setAttribute('aria-label', `Decrease ${c.name}`);
+        minus.textContent = '−';
+        minus.onclick = () => {
+          if (bag[c.key] > 1) {
+            bag[c.key] -= 1;
+          } else {
+            delete bag[c.key];
+          }
+          renderBag();
+        };
 
-            document.querySelectorAll('.color-btn').forEach(btn => {
-                if (btn.dataset.color === colorId) {
-                    btn.classList.remove('bg-sand', 'text-sage', 'border-sage/30');
-                    btn.classList.add('active', 'bg-mocha', 'text-white', 'border-mocha');
-                } else {
-                    btn.classList.remove('active', 'bg-mocha', 'text-white', 'border-mocha');
-                    btn.classList.add('bg-sand', 'text-sage', 'border-sage/30');
-                }
-            });
+        const qNum = document.createElement('span');
+        qNum.className = 'qty-num';
+        qNum.textContent = count;
 
-            document.getElementById('featured-model-title').textContent = colorObj.name;
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'qty-btn';
+        plus.setAttribute('aria-label', `Increase ${c.name}`);
+        plus.textContent = '+';
+        plus.onclick = () => {
+          bag[c.key] = (bag[c.key] || 0) + 1;
+          renderBag();
+        };
 
-            const track = document.getElementById('featured-model-track');
-            track.innerHTML = colorObj.imgs.map((imgSrc, idx) => `
-                <div class="w-full flex-shrink-0">
-                    <img src="${imgSrc}"
-                         onerror="this.onerror=null; this.src='https://placehold.co/400x500/e2d0bb/55605a?text=${encodeURIComponent(colorObj.name + ' Model ' + (idx + 1))}';"
-                         alt="${colorObj.name} Model ${idx + 1}"
-                         class="w-full h-96 object-cover">
-                </div>
-            `).join('');
+        ctrl.appendChild(minus);
+        ctrl.appendChild(qNum);
+        ctrl.appendChild(plus);
 
-            const dotsContainer = document.getElementById('model-slide-dots');
-            dotsContainer.innerHTML = colorObj.imgs.map((_, idx) => `
-                <button onclick="goToModelSlide(${idx})" aria-label="Model ${idx + 1}" class="w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-white scale-110' : 'bg-white/50'}"></button>
-            `).join('');
+        row.appendChild(name);
+        row.appendChild(ctrl);
+        quickOrderList.appendChild(row);
+      });
+    }
 
-            updateCarouselPosition();
-        }
+    function renderEssentialBox() {
+      const track = document.getElementById('essentialTrack');
+      const counter = document.getElementById('essentialCounter');
+      track.innerHTML = '';
 
-        function updateCarouselPosition() {
-            const track = document.getElementById('featured-model-track');
-            const label = document.getElementById('model-slide-label');
-            const dots = document.querySelectorAll('#model-slide-dots button');
+      ESSENTIAL_PICS.forEach((src, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
 
-            if (track) {
-                track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
-            }
-            if (label) {
-                label.textContent = `Model ${currentSlideIndex + 1}`;
-            }
-            dots.forEach((dot, idx) => {
-                if (idx === currentSlideIndex) {
-                    dot.classList.add('bg-white', 'scale-110');
-                    dot.classList.remove('bg-white/50');
-                } else {
-                    dot.classList.remove('bg-white', 'scale-110');
-                    dot.classList.add('bg-white/50');
-                }
-            });
-        }
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Essential ${idx + 1}`;
+        img.loading = 'lazy';
+        img.onerror = () => { img.src = placeholderFor(`Essential ${idx + 1}`); };
+        img.onclick = () => openLightbox(img.src, `Essential ${idx + 1}`);
 
-        function goToModelSlide(index) {
-            const colorObj = colours.find(c => c.id === currentSelectedId);
-            if (!colorObj) return;
-            currentSlideIndex = (index + colorObj.imgs.length) % colorObj.imgs.length;
-            updateCarouselPosition();
-        }
+        slide.appendChild(img);
+        track.appendChild(slide);
+      });
 
-        function nextModelSlide() {
-            goToModelSlide(currentSlideIndex + 1);
-        }
+      counter.textContent = `1 / ${ESSENTIAL_PICS.length}`;
 
-        function prevModelSlide() {
-            goToModelSlide(currentSlideIndex - 1);
-        }
+      track.addEventListener('scroll', () => {
+        const slideW = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / slideW) + 1;
+        counter.textContent = `${Math.min(Math.max(idx, 1), ESSENTIAL_PICS.length)} / ${ESSENTIAL_PICS.length}`;
+      }, { passive: true });
 
-        function initSwipeGestures() {
-            const carousel = document.getElementById('model-carousel');
-            if (!carousel) return;
+      document.getElementById('essentialPrev').onclick = () => { track.scrollLeft -= track.clientWidth; };
+      document.getElementById('essentialNext').onclick = () => { track.scrollLeft += track.clientWidth; };
+    }
 
-            carousel.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
+    function renderVideoBox() {
+      const track = document.getElementById('videoTrack');
+      const counter = document.getElementById('videoCounter');
+      track.innerHTML = '';
 
-            carousel.addEventListener('touchend', (e) => {
-                touchEndX = e.changedTouches[0].screenX;
-                const diff = touchStartX - touchEndX;
-                if (Math.abs(diff) > 40) {
-                    if (diff > 0) {
-                        nextModelSlide();
-                    } else {
-                        prevModelSlide();
-                    }
-                }
-            }, { passive: true });
-        }
+      COLOUR_VIDEOS.forEach(v => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
 
-        function addCurrentToOrder() {
-            updateQty(currentSelectedId, 1);
-            const colorObj = colours.find(c => c.id === currentSelectedId);
-            showToast(`${colorObj.name} added to order!`);
-        }
+        const vid = document.createElement('video');
+        vid.controls = true;
+        vid.preload = 'metadata';
+        vid.playsInline = true;
+        vid.innerHTML = `<source src="${v.src}" type="video/mp4" />`;
 
-        function renderOrderList() {
-            const container = document.getElementById('order-items-list');
-            container.innerHTML = colours.map(c => `
-                <div class="flex items-center justify-between py-2 border-b border-cream last:border-none">
-                    <div class="flex items-center gap-3">
-                        <span class="w-4 h-4 rounded-full border border-sage/30 inline-block" style="background-color: ${c.hex};"></span>
-                        <span class="font-medium text-sage text-sm md:text-base">${c.name}</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="updateQty('${c.id}', -1)" class="w-8 h-8 rounded-lg bg-cream hover:bg-taupe text-black font-bold flex items-center justify-center transition-colors cursor-pointer" aria-label="Decrease ${c.name}">-</button>
-                        <span id="qty-${c.id}" class="w-8 text-center font-semibold text-black">${cart[c.id]}</span>
-                        <button onclick="updateQty('${c.id}', 1)" class="w-8 h-8 rounded-lg bg-cream hover:bg-taupe text-black font-bold flex items-center justify-center transition-colors cursor-pointer" aria-label="Increase ${c.name}">+</button>
-                    </div>
-                </div>
-            `).join('');
-            updateOrderSummary();
-        }
+        const label = document.createElement('span');
+        label.className = 'slide-label';
+        label.textContent = v.label;
 
-        function updateQty(colorId, delta) {
-            cart[colorId] = Math.max(0, (cart[colorId] || 0) + delta);
-            const qtyEl = document.getElementById(`qty-${colorId}`);
-            if (qtyEl) qtyEl.textContent = cart[colorId];
-            updateOrderSummary();
-        }
+        slide.appendChild(vid);
+        slide.appendChild(label);
+        track.appendChild(slide);
+      });
 
-        function updateOrderSummary() {
-            let totalQty = 0;
-            const selectedLines = [];
+      counter.textContent = `1 / ${COLOUR_VIDEOS.length}`;
 
-            colours.forEach(c => {
-                const q = cart[c.id];
-                if (q > 0) {
-                    totalQty += q;
-                    selectedLines.push(`• ${c.name}: ${q} ${q === 1 ? 'pc' : 'pcs'}`);
-                }
-            });
+      track.addEventListener('scroll', () => {
+        const slideW = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / slideW) + 1;
+        counter.textContent = `${Math.min(Math.max(idx, 1), COLOUR_VIDEOS.length)} / ${COLOUR_VIDEOS.length}`;
+      }, { passive: true });
 
-            const totalPrice = (totalQty * UNIT_PRICE).toFixed(2);
-            document.getElementById('total-qty').textContent = totalQty;
-            document.getElementById('total-price').textContent = totalPrice;
+      document.getElementById('videoPrev').onclick = () => { track.scrollLeft -= track.clientWidth; };
+      document.getElementById('videoNext').onclick = () => { track.scrollLeft += track.clientWidth; };
+    }
 
-            let message = "Hi Haq Hijab SG, I would like to place an order for Simple Tudung / Instant Shawl:\n\n";
-            if (selectedLines.length > 0) {
-                message += selectedLines.join("\n");
-                message += `\n\nTotal: ${totalQty} ${totalQty === 1 ? 'pc' : 'pcs'} (SGD ${totalPrice})`;
-            } else {
-                message += "I would like to enquire about available colours and stock.";
-            }
-
-            const waBtn = document.getElementById('whatsapp-order-btn');
-            waBtn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0');
-            setTimeout(() => {
-                toast.classList.add('opacity-0');
-            }, 2200);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            renderGallery();
-            renderVideoGallery();
-            renderOrderList();
-            selectColor(currentSelectedId);
-            initSwipeGestures();
-        });
-    </script>
+    renderCards();
+    renderEssentialBox();
+    renderVideoBox();
+    renderBag();
+    syncMediaFromGitHub();
+  </script>
 </body>
 </html>
